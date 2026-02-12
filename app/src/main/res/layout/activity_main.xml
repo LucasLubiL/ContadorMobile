@@ -33,6 +33,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.739"
+        android:backgroundTint="#F44336"
         android:onClick="menos"
         tools:ignore="OnClick" />
 
@@ -48,6 +49,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.739"
+        android:backgroundTint="#4CAF50"
         android:onClick="mais"
         tools:ignore="OnClick" />
 
