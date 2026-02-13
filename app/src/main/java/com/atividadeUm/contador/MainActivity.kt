@@ -70,6 +70,7 @@ class MainActivity : AppCompatActivity() {
     fun resetar(){
         var x = 0;
         btnMenos.isEnabled = false;
+        btnMenos.alpha = 0.5f;
         contador.text = x.toString();
     }
 
