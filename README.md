@@ -19,10 +19,7 @@ This app implements a numeric counter with increment, decrement and reset action
 
 <div align="center">
 
-
-<!-- PLACE YOUR APP SCREENSHOT HERE -->
-<!-- Example: -->
-<img width="381" height="665" alt="image" src="https://github.com/user-attachments/assets/9fc1edc1-eaba-4c04-a70c-a1716e38dbfb" />
+<img width="375" height="664" alt="image" src="https://github.com/user-attachments/assets/a357c815-c85d-42ad-8175-c44ccd01ad7c" />
 
 </div>
 
@@ -33,6 +30,7 @@ This app implements a numeric counter with increment, decrement and reset action
 - Increment counter value  
 - Decrement counter value  
 - Reset counter with confirmation dialog  
+- Adjust increment/decrement speed with multiplier buttons (x1, x2, x5)
 
 ---
 
