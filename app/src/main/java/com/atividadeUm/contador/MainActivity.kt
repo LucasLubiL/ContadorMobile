@@ -17,6 +17,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var x1: Button;
     private lateinit var x2: Button;
     private lateinit var x5: Button;
+    private lateinit var btnMenos: Button;
     private var speed = 1;
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,14 +30,17 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        contador = findViewById(R.id.contador)
-        velocidade = findViewById(R.id.velocidade)
+        contador = findViewById(R.id.contador);
+        velocidade = findViewById(R.id.velocidade);
+        btnMenos = findViewById(R.id.menos);
 
         x1 = findViewById(R.id.x1);
         x2 = findViewById(R.id.x2);
         x5 = findViewById(R.id.x5);
 
         x1.isEnabled = false;
+        btnMenos.isEnabled = false;
+        btnMenos.alpha = 0.5f;
 
     }
 
@@ -44,10 +48,19 @@ class MainActivity : AppCompatActivity() {
         var x = contador.text.toString();
         var y = x.toInt();
         var r = y - speed;
-        contador.text = r.toString();
+        if(r < 1){
+            btnMenos.isEnabled = false;
+            btnMenos.alpha = 0.5f;
+            contador.text = "0";
+        }else if(r > 0){
+            btnMenos.isEnabled = true;
+            contador.text = r.toString();
+        }
     }
 
     fun mais(view: View){
+        btnMenos.isEnabled = true;
+        btnMenos.alpha = 1.0f;
         var x = contador.text.toString();
         var y = x.toInt();
         var r = y + speed;
@@ -56,6 +69,7 @@ class MainActivity : AppCompatActivity() {
 
     fun resetar(){
         var x = 0;
+        btnMenos.isEnabled = false;
         contador.text = x.toString();
     }
 
