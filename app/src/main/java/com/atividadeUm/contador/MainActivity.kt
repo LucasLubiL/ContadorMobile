@@ -1,7 +1,9 @@
 package com.atividadeUm.contador
 
+import android.health.connect.datatypes.units.Velocity
 import android.os.Bundle
 import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -11,6 +13,11 @@ import androidx.core.view.WindowInsetsCompat
 class MainActivity : AppCompatActivity() {
 
     private lateinit var contador: TextView
+    private lateinit var velocidade: TextView;
+    private lateinit var x1: Button;
+    private lateinit var x2: Button;
+    private lateinit var x5: Button;
+    private var speed = 1;
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,20 +30,27 @@ class MainActivity : AppCompatActivity() {
         }
 
         contador = findViewById(R.id.contador)
+        velocidade = findViewById(R.id.velocidade)
+
+        x1 = findViewById(R.id.x1);
+        x2 = findViewById(R.id.x2);
+        x5 = findViewById(R.id.x5);
+
+        x1.isEnabled = false;
 
     }
 
     fun menos(view: View){
         var x = contador.text.toString();
         var y = x.toInt();
-        var r = y - 1;
+        var r = y - speed;
         contador.text = r.toString();
     }
 
     fun mais(view: View){
         var x = contador.text.toString();
         var y = x.toInt();
-        var r = y + 1;
+        var r = y + speed;
         contador.text = r.toString();
     }
 
@@ -62,6 +76,34 @@ class MainActivity : AppCompatActivity() {
             .create()
 
         dialog.show()
+    }
+
+    fun acaoVelocidade(view: View) {
+        when (view.id) {
+            R.id.x1 -> {
+                x1.isEnabled = false;
+                x2.isEnabled = true;
+                x5.isEnabled = true;
+                speed = 1;
+                velocidade.text = "x 1";
+            }
+
+            R.id.x2 -> {
+                x1.isEnabled = true;
+                x2.isEnabled = false;
+                x5.isEnabled = true;
+                speed = 2;
+                velocidade.text = "x 2";
+            }
+
+            R.id.x5 -> {
+                x1.isEnabled = true;
+                x2.isEnabled = true;
+                x5.isEnabled = false;
+                speed = 5;
+                velocidade.text = "x 5";
+            }
+        }
     }
 
 }
